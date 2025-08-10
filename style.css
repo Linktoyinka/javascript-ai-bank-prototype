@@ -1,0 +1,1164 @@
+ /* General Body and Container Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 70px; /* Space for fixed bottom nav */
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px; /* Max width for the content area */
+            padding: 16px;
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+
+        /* Page Specific Styles - Dashboard */
+        .profile-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            width: 100%;
+        }
+        .profile-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        .profile-section .greeting {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .profile-section .icons i {
+            font-size: 22px;
+            color: #4a5568;
+            margin-left: 20px;
+            position: relative;
+        }
+        .profile-section .icons .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444; /* Red badge */
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 50%;
+            line-height: 1;
+        }
+        .balance-card {
+            background-color: #48bb78; /* OPay green */
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .balance-card .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .balance-card .balance-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer; /* Make the whole balance area clickable */
+        }
+        .balance-card .balance-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .balance-card .action-button {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .quick-actions, .service-grid, .insight-card, .cash-up-card, .llm-feature-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .quick-actions-item, .service-grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+        .quick-actions-item .icon-wrapper, .service-grid-item .icon-wrapper {
+            background-color: #e6fffa; /* Light green */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .quick-actions-item .icon-wrapper i, .service-grid-item .icon-wrapper i {
+            color: #38a169; /* Darker green */
+            font-size: 22px;
+        }
+        .quick-actions-item span, .service-grid-item span {
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        .service-grid-item .badge {
+            background-color: #fbd38d; /* Orange-like for "Up to 6%" */
+            color: #9c4221;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        .cash-up-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+        }
+        .cash-up-card .icon-wrapper {
+            background-color: #e6fffa;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        .cash-up-card .icon-wrapper i {
+            color: #38a169;
+            font-size: 20px;
+        }
+        .cash-up-card .text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .cash-up-card .text p {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        /* Styles for LLM feature cards */
+        .llm-feature-card .header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .llm-feature-card .content-area {
+            font-size: 14px;
+            color: #4a5568;
+            min-height: 50px; /* Ensure space for content */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            border: 1px dashed #cbd5e0;
+            border-radius: 8px;
+            background-color: #f7fafc;
+        }
+        .llm-feature-card button {
+            background-color: #48bb78;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .llm-feature-card button:hover {
+            background-color: #38a169;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #48bb78;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Page Specific Styles - Rewards */
+        .rewards-header-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            box-sizing: border-box;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        .rewards-header-bar .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .rewards-header-bar .icon {
+            font-size: 22px;
+            color: #4a5568;
+        }
+        .rewards-summary {
+            display: flex;
+            justify-content: space-around;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .rewards-summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Align text to left */
+            padding: 0 10px;
+            border-right: 1px solid #eee;
+            flex: 1;
+        }
+        .rewards-summary-item:last-child {
+            border-right: none;
+        }
+        .rewards-summary-item .label {
+            font-size: 13px;
+            color: #718096;
+            display: flex;
+            align-items: center;
+        }
+        .rewards-summary-item .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .rewards-summary-item .value i {
+            color: #48bb78; /* Green for Naira icon */
+            margin-right: 5px;
+        }
+        .rewards-summary-item .arrow {
+            font-size: 16px;
+            color: #a0aec0;
+            margin-left: 8px;
+        }
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .reward-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .reward-item .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .reward-item .icon-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .reward-item span {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            color: #ef4444; /* Red for hot icon */
+            margin-right: 8px;
+        }
+        .hot-voucher-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .hot-voucher-card .voucher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .hot-voucher-card .voucher-header .tag {
+            background-color: #fbd38d;
+            color: #9c4221;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        .hot-voucher-card .voucher-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        .hot-voucher-card .voucher-name {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 10px;
+        }
+        .hot-voucher-card .progress-bar-container {
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            height: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .hot-voucher-card .progress-bar {
+            background-color: #48bb78;
+            height: 100%;
+            width: 12%; /* Example width */
+            border-radius: 5px;
+        }
+        .hot-voucher-card .progress-text {
+            font-size: 12px;
+            color: #718096;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .hot-voucher-card .get-button {
+            background-color: #48bb78;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .hot-voucher-card .get-button:hover {
+            background-color: #38a169;
+        }
+        .view-voucher-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #48bb78;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        .view-voucher-link i {
+            margin-left: 5px;
+        }
+        .daily-bonus-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .daily-bonus-item .left-content {
+            display: flex;
+            align-items: center;
+        }
+        .daily-bonus-item .icon-wrapper {
+            background-color: #e6fffa;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        .daily-bonus-item .icon-wrapper i {
+            color: #38a169;
+            font-size: 20px;
+        }
+        .daily-bonus-item .text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        .daily-bonus-item .text h4 .cashback-value {
+            color: #48bb78;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+        .daily-bonus-item .text p {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        .daily-bonus-item .go-button {
+            background-color: #48bb78;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .daily-bonus-item .go-button:hover {
+            background-color: #38a169;
+        }
+
+        /* Page Specific Styles - Finance */
+        .finance-header-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            box-sizing: border-box;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        .finance-header-bar .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .finance-header-bar .bank-name {
+            font-size: 12px;
+            color: #718096;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .finance-header-bar .icon {
+            font-size: 22px;
+            color: #4a5568;
+        }
+        .finance-tabs {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 12px;
+            margin-top: 15px;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .finance-tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #718096;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative;
+        }
+        .finance-tab-item.active {
+            background-color: #e6fffa; /* Light green for active tab */
+            color: #38a169; /* Darker green for active text */
+        }
+        .finance-tab-item .new-badge {
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .finance-balance-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+        .finance-balance-summary .item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .finance-balance-summary .item .label {
+            font-size: 13px;
+            color: #718096;
+            display: flex;
+            align-items: center;
+        }
+        .finance-balance-summary .item .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .finance-balance-summary .item.interest .value {
+            color: #48bb78; /* Green for interest */
+        }
+        .finance-balance-summary .item .value i {
+            margin-right: 5px;
+        }
+        .owealth-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .owealth-card .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .owealth-card .header i {
+            color: #9f7aea; /* Purple for OWealth icon */
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        .owealth-card .header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .owealth-card p {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 10px;
+        }
+        .owealth-card .balance {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        .owealth-card .balance i {
+            margin-right: 5px;
+        }
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .finance-grid-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            min-height: 120px; /* Ensure consistent height */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .finance-grid-item .icon {
+            color: #9f7aea; /* Purple for icons */
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .finance-grid-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .finance-grid-item p {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 5px;
+        }
+        .finance-grid-item .value {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-top: 10px;
+        }
+        .savings-report-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .savings-report-card .icon-wrapper {
+            background-color: #e6fffa;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        .savings-report-card .icon-wrapper i {
+            color: #38a169;
+            font-size: 20px;
+        }
+        .savings-report-card .text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .savings-report-card .text p {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 2px;
+        }
+
+        /* Page Specific Styles - Cards */
+        .cards-header-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            box-sizing: border-box;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        .cards-header-bar .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .cards-header-bar .qna-link {
+            font-size: 14px;
+            color: #48bb78;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .cards-tabs {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 12px;
+            margin-top: 15px;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .cards-tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #718096;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .cards-tab-item.active {
+            background-color: #e6fffa; /* Light green for active tab */
+            color: #38a169; /* Darker green for active text */
+        }
+        .card-type-content { /* Common style for virtual/physical card content containers */
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .card-display-section img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px; /* Rounded corners for the card image */
+        }
+        .card-display-section .card-number {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            text-align: center;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-display-section .card-number i {
+            margin-left: 8px;
+            color: #a0aec0;
+        }
+
+        .card-features-list {
+            margin-top: 20px;
+        }
+        .card-feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .card-feature-item .icon-wrapper {
+            background-color: #e6fffa;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .card-feature-item .icon-wrapper i {
+            color: #38a169;
+            font-size: 20px;
+        }
+        .card-feature-item .text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 2px;
+        }
+        .card-feature-item .text p {
+            font-size: 13px;
+            color: #718096;
+        }
+        .card-feature-item .text .highlight {
+            color: #48bb78;
+            font-weight: bold;
+        }
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #718096;
+        }
+        .terms-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: #48bb78; /* Green checkbox */
+            border-radius: 4px;
+        }
+        .terms-checkbox a {
+            color: #48bb78;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        .get-it-now-button {
+            background-color: #48bb78;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .get-it-now-button:hover {
+            background-color: #38a169;
+        }
+
+        /* Physical Card Specific Styles */
+        .physical-card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .physical-card-grid-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            min-height: 100px;
+            justify-content: center;
+            position: relative;
+        }
+        .physical-card-grid-item .icon-wrapper {
+            background-color: #e6fffa;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .physical-card-grid-item .icon-wrapper i {
+            color: #38a169;
+            font-size: 20px;
+        }
+        .physical-card-grid-item span {
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        .physical-card-grid-item .new-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 9px;
+            padding: 1px 4px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .card-dispute-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-image: url('https://placehold.co/400x100/f0f2f5/718096?text=Card+Dispute+Background'); /* Placeholder background */
+            background-size: cover;
+            background-position: center;
+            color: #2d3748;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-dispute-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255,255,255,0.7); /* Semi-transparent white overlay */
+            z-index: 1;
+        }
+        .card-dispute-card .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+        }
+        .card-dispute-card .content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .card-dispute-card .content p {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 10px;
+        }
+        .card-dispute-card .content button {
+            background-color: #48bb78;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .card-dispute-card .content button:hover {
+            background-color: #38a169;
+        }
+
+        /* Page Specific Styles - Me */
+        .me-header-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            box-sizing: border-box;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        .me-header-bar .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .me-header-bar .icon {
+            font-size: 22px;
+            color: #4a5568;
+        }
+        .me-profile-summary {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden; /* For the background circle */
+        }
+        .me-profile-summary::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: #e6fffa; /* Light green circle */
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .me-profile-summary .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+        }
+        .me-profile-summary .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #48bb78;
+        }
+        .me-profile-summary .name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .me-profile-summary .tier {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        .me-profile-summary .balance-info {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .me-profile-summary .balance-label {
+            font-size: 13px;
+            color: #718096;
+            margin-right: 5px;
+        }
+        .me-profile-summary .balance-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .me-profile-summary .interest-credited {
+            font-size: 12px;
+            color: #48bb78;
+            margin-top: 5px;
+        }
+        .safety-tips-card {
+            background-color: #48bb78;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .safety-tips-card .text {
+            font-size: 14px;
+            font-weight: 500;
+            flex: 1;
+            margin-right: 10px;
+        }
+        .safety-tips-card .view-button {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .safety-tips-card .view-button:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        .me-menu-list {
+            background-color: #fff;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden; /* For rounded corners on children */
+        }
+        .me-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .me-menu-item:last-child {
+            border-bottom: none;
+        }
+        .me-menu-item:hover {
+            background-color: #f7fafc;
+        }
+        .me-menu-item .left-content {
+            display: flex;
+            align-items: center;
+        }
+        .me-menu-item .icon-wrapper {
+            background-color: #e6fffa;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .me-menu-item .icon-wrapper i {
+            color: #38a169;
+            font-size: 18px;
+        }
+        .me-menu-item .text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .me-menu-item .text p {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        .me-menu-item .right-arrow {
+            color: #a0aec0;
+            font-size: 16px;
+        }
+        .me-menu-item .fast-tag {
+            background-color: #fbd38d;
+            color: #9c4221;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .me-footer-licensed {
+            font-size: 12px;
+            color: #718096;
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .me-footer-licensed img {
+            margin-right: 5px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 200;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #a0aec0; /* Default icon color */
+            font-size: 12px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 8px;
+            transition: color 0.3s ease;
+        }
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        .nav-item.active {
+            color: #48bb78; /* Active icon color */
+        }

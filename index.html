@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADISA Nureni Olaniyi OPay App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dashboard Page Content -->
+    <div id="dashboard-page" class="page-content container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="flex items-center">
+                <img src="https://placehold.co/40x40/cccccc/333333?text=User" alt="User Avatar" class="avatar">
+                <span class="greeting">Hi, NURENI</span>
+            </div>
+            <div class="icons flex items-center">
+                <i class="fas fa-headset"></i>
+                <i class="fas fa-expand-alt"></i>
+                <i class="fas fa-bell">
+                    <span class="badge">12</span>
+                </i>
+            </div>
+        </div>
+
+        <!-- Available Balance Card -->
+        <div class="balance-card">
+            <div class="header">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Available Balance</span>
+                    <!-- Eye icon for toggling balance visibility -->
+                    <i class="fas fa-eye-slash ml-2 cursor-pointer" id="toggleDashboardBalanceVisibility"></i>
+                </div>
+                <div class="action-button">
+                    <span>Transaction History</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-3">
+                <div class="balance-info">
+                    <span class="balance-value" data-full-balance="">****</span>
+                    <i class="fas fa-chevron-right ml-2"></i>
+                </div>
+                <div class="action-button bg-white text-green-600">
+                    <i class="fas fa-plus mr-2"></i>
+                    <span>Add Money</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Grid -->
+        <div class="quick-actions grid grid-cols-3 gap-4">
+            <div class="quick-actions-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <span>To OPay</span>
+            </div>
+            <div class="quick-actions-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-building"></i>
+                </div>
+                <span>To Bank</span>
+            </div>
+            <div class="quick-actions-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <span>Withdraw</span>
+            </div>
+        </div>
+
+        <!-- Service Grid -->
+        <div class="service-grid grid grid-cols-4 gap-4">
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-signal"></i>
+                </div>
+                <span>Airtime</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-database"></i>
+                </div>
+                <span>Data</span>
+                <span class="badge">Up to 6%</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-dice"></i>
+                </div>
+                <span>Betting</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <span>TV</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-box"></i>
+                </div>
+                <span>Safebox</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <span>Loan</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <span>Invitation</span>
+            </div>
+            <div class="service-grid-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+                <span>More</span>
+            </div>
+        </div>
+
+        <!-- Cash Up For Grabs Card -->
+        <div class="cash-up-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="text">
+                <h4>Cash up for grabs!</h4>
+                <p>Invite friends and earn up to &#x20A6;5,600 Bonus</p>
+            </div>
+        </div>
+
+        <!-- Spending Insights Card (Gemini API Feature) -->
+        <div class="llm-feature-card">
+            <div class="header">
+                Spending Insights ✨
+            </div>
+            <div id="spendingInsightContent" class="content-area">
+                Click "Generate Insights" to get personalized spending analysis.
+            </div>
+            <button id="generateInsightBtn">Generate Insights ✨</button>
+        </div>
+    </div>
+
+    <!-- Rewards Page Content -->
+    <div id="rewards-page" class="page-content container" style="display: none;">
+        <!-- Header Bar -->
+        <div class="rewards-header-bar">
+            <div class="title">Rewards</div>
+            <i class="fas fa-ellipsis-h icon"></i>
+        </div>
+
+        <!-- Rewards Summary -->
+        <div class="rewards-summary">
+            <div class="rewards-summary-item">
+                <span class="label">Cashback <i class="fas fa-question-circle ml-1 text-gray-400 text-xs"></i></span>
+                <div class="value">
+                    <i class="fas fa-naira-sign"></i> 92.80 <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="rewards-summary-item">
+                <span class="label">Voucher</span>
+                <div class="value">
+                    <i class="fas fa-naira-sign"></i> 0 <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Grid -->
+        <div class="rewards-grid">
+            <div class="reward-item">
+                <div class="icon-wrapper bg-red-100">
+                    <img src="https://placehold.co/60x60/fee2e2/ef4444?text=🎁" alt="Friday Bonus">
+                </div>
+                <span>Friday Bonus</span>
+            </div>
+            <div class="reward-item">
+                <div class="icon-wrapper bg-yellow-100">
+                    <img src="https://placehold.co/60x60/fffbe6/facc15?text=😊" alt="Refer Friends">
+                </div>
+                <span>Refer Friends</span>
+            </div>
+            <div class="reward-item">
+                <div class="icon-wrapper bg-blue-100">
+                    <img src="https://placehold.co/60x60/eff6ff/3b82f6?text=🎰" alt="Spin & Win">
+                </div>
+                <span>Spin & Win</span>
+            </div>
+            <div class="reward-item">
+                <div class="icon-wrapper bg-green-100">
+                    <img src="https://placehold.co/60x60/d1fae5/10b981?text=⭐" alt="Play4Child">
+                </div>
+                <span>Play4Child</span>
+            </div>
+        </div>
+
+        <!-- Hot Vouchers Section -->
+        <div class="section-title">
+            <i class="fas fa-fire-alt"></i> Hot Vouchers <i class="fas fa-info-circle ml-2 text-gray-400 text-sm"></i>
+        </div>
+
+        <div class="hot-voucher-card">
+            <div class="voucher-header">
+                <span class="tag">Betting</span>
+            </div>
+            <div class="voucher-value">
+                &#x20A6;100
+            </div>
+            <div class="voucher-name">
+                Bet9ja Voucher
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 12%;"></div>
+            </div>
+            <div class="progress-text">
+                12%
+            </div>
+            <div class="text-center">
+                <button class="get-button">Get</button>
+            </div>
+        </div>
+
+        <a href="#" class="view-voucher-link">
+            View My Voucher <i class="fas fa-chevron-right"></i>
+        </a>
+
+        <!-- Daily Bonus Section -->
+        <div class="section-title">
+            Daily Bonus
+        </div>
+
+        <div class="daily-bonus-item">
+            <div class="left-content">
+                <div class="icon-wrapper">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="text">
+                    <h4>Activate Biz Account <span class="cashback-value"><i class="fas fa-naira-sign"></i> +200</span></h4>
+                    <p>Activate Your Biz Account to earn &#x20A6;200 Cashback</p>
+                </div>
+            </div>
+            <button class="go-button">Go</button>
+        </div>
+
+        <div class="daily-bonus-item">
+            <div class="left-content">
+                <div class="icon-wrapper">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="text">
+                    <h4>Glo Airtime <span class="cashback-value"><i class="fas fa-naira-sign"></i> +Up to 6%</span></h4>
+                    <p>Buy Airtime and get up to 6% Cashback</p>
+                </div>
+            </div>
+            <button class="go-button">Go</button>
+        </div>
+
+        <div class="daily-bonus-item">
+            <div class="left-content">
+                <div class="icon-wrapper">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="text">
+                    <h4>9 Mobile Airtime <span class="cashback-value"><i class="fas fa-naira-sign"></i> +Up to 5%</span></h4>
+                    <p>Buy Airtime and get up to 5% Cashback</p>
+                </div>
+            </div>
+            <button class="go-button">Go</button>
+        </div>
+
+        <a href="#" class="view-voucher-link">
+            View All <i class="fas fa-chevron-down"></i>
+        </a>
+
+        <!-- Voucher Recommender Card (Gemini API Feature) -->
+        <div class="llm-feature-card">
+            <div class="header">
+                Voucher Recommendations ✨
+            </div>
+            <div id="voucherRecommendationContent" class="content-area">
+                Click "Suggest Voucher" to get a personalized recommendation.
+            </div>
+            <button id="suggestVoucherBtn">Suggest Voucher ✨</button>
+        </div>
+    </div>
+
+    <!-- Finance Page Content -->
+    <div id="finance-page" class="page-content container" style="display: none;">
+        <!-- Header Bar -->
+        <div class="finance-header-bar">
+            <div class="title">Finance <span class="bank-name">from BlueRidge Microfinance Bank</span></div>
+            <i class="fas fa-cog icon"></i>
+        </div>
+
+        <!-- Finance Tabs -->
+        <div class="finance-tabs">
+            <div class="finance-tab-item active" data-tab="savings">Savings</div>
+            <div class="finance-tab-item" data-tab="loan">Loan <span class="new-badge">New</span></div>
+        </div>
+
+        <!-- Finance Balance Summary -->
+        <div class="finance-balance-summary">
+            <div class="item">
+                <span class="label">Total Balance <i class="fas fa-eye ml-1 text-gray-400 text-xs" id="toggleFinanceBalanceVisibility"></i></span>
+                <div class="value">
+                    <i class="fas fa-naira-sign"></i> <span class="finance-balance-value" data-full-balance="">****</span>
+                </div>
+            </div>
+            <div class="item interest">
+                <span class="label">Total Interest</span>
+                <div class="value">
+                    <i class="fas fa-naira-sign"></i> 16.71
+                </div>
+            </div>
+        </div>
+
+        <!-- OWealth Card -->
+        <div class="owealth-card">
+            <div class="header">
+                <i class="fas fa-piggy-bank"></i>
+                <h4>OWealth</h4>
+            </div>
+            <p>Your daily returns. You can withdraw at any time.</p>
+            <div class="balance">
+                <i class="fas fa-naira-sign"></i> <span class="owealth-balance-value"></span>
+            </div>
+        </div>
+
+        <!-- Finance Grid -->
+        <div class="finance-grid">
+            <div class="finance-grid-item">
+                <i class="fas fa-bullseye icon"></i>
+                <h4>Targets</h4>
+                <p>Save daily, weekly, or monthly towards your goal.</p>
+            </div>
+            <div class="finance-grid-item">
+                <i class="fas fa-box-open icon"></i>
+                <h4>SafeBox</h4>
+                <p>Your daily, weekly or monthly automatic savings.</p>
+            </div>
+            <div class="finance-grid-item">
+                <i class="fas fa-lock icon"></i>
+                <h4>Fixed</h4>
+                <p>Plans:0</p>
+                <div class="value">
+                    &#x20A6;0.00
+                </div>
+            </div>
+            <div class="finance-grid-item">
+                <i class="fas fa-coins icon"></i>
+                <h4>Spend & Save</h4>
+                <p>Your percentage savings every time you spend or transfer.</p>
+            </div>
+        </div>
+
+        <!-- Savings Report Card -->
+        <div class="savings-report-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <div class="text">
+                <h4>Savings Report</h4>
+                <p>Check out your savings journey so far</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cards Page Content -->
+    <div id="cards-page" class="page-content container" style="display: none;">
+        <!-- Header Bar -->
+        <div class="cards-header-bar">
+            <div class="title">Cards</div>
+            <a href="#" class="qna-link">Q&A</a>
+        </div>
+
+        <!-- Cards Tabs -->
+        <div class="cards-tabs">
+            <div class="cards-tab-item active" data-card-type="virtual">Virtual Card</div>
+            <div class="cards-tab-item" data-card-type="physical">Physical Card</div>
+        </div>
+
+        <!-- Virtual Card Content (Default) -->
+        <div id="virtual-card-content" class="card-type-content">
+            <div class="card-display-section">
+                <img src="https://placehold.co/400x250/48bb78/ffffff?text=OPay+Virtual+Card" alt="OPay Virtual Card">
+            </div>
+
+            <!-- Card Features List -->
+            <div class="card-features-list">
+                <div class="card-feature-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Instant Access</h4>
+                        <p>Apply and activate <span class="highlight">Instantly</span></p>
+                    </div>
+                </div>
+                <div class="card-feature-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Rep Your State Of Origin</h4>
+                        <p>Get a virtual OPay card unique to your state of origin</p>
+                    </div>
+                </div>
+                <div class="card-feature-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Online Merchant Acceptance</h4>
+                        <p>Accepted by <span class="highlight">40,000+</span> online merchants including JUMIA, KONGA, NETFLIX, UBER Wallet Funding and others</p>
+                    </div>
+                </div>
+                <div class="card-feature-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Security</h4>
+                        <p><span class="highlight">CBN</span> licensed, <span class="highlight">NDIC</span> insured</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms & Conditions Checkbox -->
+            <div class="terms-checkbox">
+                <input type="checkbox" id="termsCheckbox">
+                <label for="termsCheckbox">Click the button below to accept <a href="#">Terms & Conditions</a></label>
+            </div>
+
+            <!-- Get It Now Button -->
+            <button class="get-it-now-button" id="getItNowBtn">Get It Now</button>
+        </div>
+
+        <!-- Physical Card Content -->
+        <div id="physical-card-content" class="card-type-content" style="display: none;">
+            <div class="card-display-section">
+                <img src="https://placehold.co/400x250/48bb78/ffffff?text=OPay+Physical+Card" alt="OPay Physical Card">
+                <div class="card-number">
+                    507872******5487 <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="physical-card-grid">
+                <div class="physical-card-grid-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <span>Details</span>
+                </div>
+                <div class="physical-card-grid-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <span>Card Settings</span>
+                </div>
+                <div class="physical-card-grid-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <span>Manage Dispute</span>
+                </div>
+                <div class="physical-card-grid-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <span>Manage Online Merchant</span>
+                    <span class="new-badge">New</span>
+                </div>
+                <div class="physical-card-grid-item">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <span>Transactions</span>
+                </div>
+            </div>
+
+            <!-- Have a Card Transaction Dispute? Card -->
+            <div class="card-dispute-card">
+                <div class="content">
+                    <h4>Have a Card Transaction Dispute?</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <button>View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Me Page Content -->
+    <div id="me-page" class="page-content container" style="display: none;">
+        <!-- Header Bar -->
+        <div class="me-header-bar">
+            <div class="title">Me</div>
+            <!-- No icon on the right for "Me" page header in the image -->
+        </div>
+
+        <!-- Profile Summary -->
+        <div class="me-profile-summary">
+            <div class="content-wrapper">
+                <img src="https://placehold.co/60x60/cccccc/333333?text=User" alt="User Avatar" class="avatar">
+                <span class="name">Hi, NURENI</span>
+                <span class="tier">Tier 3</span>
+                <div class="balance-info">
+                    <span class="balance-label">Total Balance</span>
+                    <i class="fas fa-eye ml-1 text-gray-400 text-xs" id="toggleMeBalanceVisibility"></i>
+                    <span class="balance-value ml-2" data-full-balance="">****</span>
+                </div>
+                <div class="interest-credited">
+                    Interest Credited Today <span class="font-bold">+₦0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Tips Card -->
+        <div class="safety-tips-card">
+            <div class="text">
+                <i class="fas fa-exclamation-triangle mr-2"></i> 4 Safety Tips <br> Make your account more secure.
+            </div>
+            <button class="view-button">View</button>
+        </div>
+
+        <!-- Personalized Security Advice Card (Gemini API Feature) -->
+        <div class="llm-feature-card">
+            <div class="header">
+                Personalized Security Advice ✨
+            </div>
+            <div id="securityAdviceContent" class="content-area">
+                Click "Get Security Tips" for advice on keeping your account safe.
+            </div>
+            <button id="getSecurityTipsBtn">Get Security Tips ✨</button>
+        </div>
+
+        <!-- Me Menu List -->
+        <div class="me-menu-list">
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Transaction History</h4>
+                        <p>View your transaction limits</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Account Limits</h4>
+                        <p>View your transaction limits</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Bank Card/Account</h4>
+                        <p>Add payment option</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="text">
+                        <h4>My BizPayment</h4>
+                        <p>Receive payment for business</p>
+                    </div>
+                </div>
+                <span class="fast-tag">Fast Transfer</span>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Security Center</h4>
+                        <p>Protect your funds</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Customer Service Center</h4>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Invitation</h4>
+                        <p>Invite friends and earn up to &#x20A6;5,600 Bonus</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="text">
+                        <h4>OPay USSD</h4>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+            <div class="me-menu-item">
+                <div class="left-content">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Rate Us</h4>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right right-arrow"></i>
+            </div>
+        </div>
+
+        <!-- Licensed by CBN and NDIC -->
+        <div class="me-footer-licensed">
+            <img src="https://placehold.co/20x20/ffffff/000000?text=🛡️" alt="Shield Icon">
+            Licensed by the <span class="font-bold ml-1 mr-1">CBN</span> and insured by the <span class="font-bold ml-1">NDIC</span>
+        </div>
+    </div>
+
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <div class="nav-item" data-page="dashboard-page">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-page="rewards-page">
+            <i class="fas fa-trophy"></i>
+            <span>Rewards</span>
+        </div>
+        <div class="nav-item" data-page="finance-page">
+            <i class="fas fa-chart-line"></i>
+            <span>Finance</span>
+        </div>
+        <div class="nav-item" data-page="cards-page">
+            <i class="fas fa-credit-card"></i>
+            <span>Cards</span>
+        </div>
+        <div class="nav-item active" data-page="me-page">
+            <i class="fas fa-user"></i>
+            <span>Me</span>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
