@@ -1,4 +1,4 @@
-# JS-AI Bank Prototype
+# JavaScript-AI Bank Prototype
 
 This project is a high-fidelity front-end prototype of a mobile banking application. It's built with vanilla **JavaScript** and simulates the UI and navigation of a modern fintech app.
 
